@@ -1,0 +1,8 @@
+{
+  "name": "instruction-validator",
+  "description": "Validates AI Interactive Review Instructions against the legal intake platform's authoring contract. Flags violations of platform constraints (JSON schema, one-question-per-turn, phase isolation) without modifying original instructions.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Legal Intake Platform Team"
+  }
+}
