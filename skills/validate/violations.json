@@ -1,0 +1,105 @@
+{
+  "source_file": "instruction-analysis/non-strategic-and-non-software-vendor-intake/instructions.md",
+  "total_violations": 11,
+  "violations": [
+    {
+      "id": 1,
+      "rule": "IR-1",
+      "severity": "BREAKS",
+      "location": "General Instruction (line 10)",
+      "original": "After each AI Action, present the results to the user along with a Risk Level (LOW/MEDIUM/HIGH). Then ask: \"Do you agree with this provision as written?\"",
+      "replacement": "After each AI Action, in your analysis_and_findings, present your findings and include your risk assessment — state HIGH, MEDIUM, or LOW with a one-sentence rationale. Then ask the user whether they agree with the provision as written.",
+      "reason": "Risk Level is presented as a separate output element, but the schema only has analysis_and_findings, question, and suggested_answers — risk assessment must go inside analysis_and_findings."
+    },
+    {
+      "id": 2,
+      "rule": "IR-3",
+      "severity": "BREAKS",
+      "location": "General Instruction (line 10)",
+      "original": "If the user does not agree, allow a free text input describing how they would like the provision changed, and then move on to the next item.",
+      "replacement": "If the user does not agree, ask them to describe how they would like the provision changed, and then move on to the next item.",
+      "reason": "\"Allow a free text input\" implies the default is not free text, but it always is. The agent should simply ask the user to describe their preference."
+    },
+    {
+      "id": 3,
+      "rule": "IR-2",
+      "severity": "BREAKS",
+      "location": "General Instruction (line 10)",
+      "original": "At the end, include all user responses in the final report.",
+      "replacement": "",
+      "reason": "The interview agent cannot pass data to the summary agent. The summary agent will extract user responses from the conversation transcript on its own. This instruction belongs in Summary Instructions, not Interactive Review Instructions."
+    },
+    {
+      "id": 4,
+      "rule": "IR-2",
+      "severity": "BREAKS",
+      "location": "Section 3.7 Insurance Requirements (line 137)",
+      "original": "If insurance provision is missing or inadequate, automatically generate amendment language in recommendations section.",
+      "replacement": "",
+      "reason": "The interview phase cannot generate content for the recommendations/summary section. These are isolated phases. Amendment language generation belongs in the Summary Instructions."
+    },
+    {
+      "id": 5,
+      "rule": "S-1",
+      "severity": "DEGRADES",
+      "location": "Summary Instructions (line 173)",
+      "original": "EXECUTIVE SUMMARY:",
+      "replacement": "## Executive Summary",
+      "reason": "ALL CAPS is a plain-text convention; the summary renders as markdown. Use markdown heading instead."
+    },
+    {
+      "id": 6,
+      "rule": "S-1",
+      "severity": "DEGRADES",
+      "location": "Summary Instructions (line 177)",
+      "original": "RISK ACCEPTANCE REPORT:",
+      "replacement": "## Risk Acceptance Report",
+      "reason": "ALL CAPS should be replaced with markdown heading."
+    },
+    {
+      "id": 7,
+      "rule": "S-1",
+      "severity": "DEGRADES",
+      "location": "Summary Instructions (line 182)",
+      "original": "RISK RANKING SUMMARY:",
+      "replacement": "## Risk Ranking Summary",
+      "reason": "ALL CAPS should be replaced with markdown heading."
+    },
+    {
+      "id": 8,
+      "rule": "S-1",
+      "severity": "DEGRADES",
+      "location": "Summary Instructions (line 185)",
+      "original": "CRITICAL FINDINGS:",
+      "replacement": "## Critical Findings",
+      "reason": "ALL CAPS should be replaced with markdown heading."
+    },
+    {
+      "id": 9,
+      "rule": "S-1",
+      "severity": "DEGRADES",
+      "location": "Summary Instructions (line 189)",
+      "original": "RECOMMENDATIONS:",
+      "replacement": "## Recommendations",
+      "reason": "ALL CAPS should be replaced with markdown heading."
+    },
+    {
+      "id": 10,
+      "rule": "S-1",
+      "severity": "DEGRADES",
+      "location": "Summary Instructions (line 193)",
+      "original": "INSURANCE AMENDMENT (if missing or inadequate):",
+      "replacement": "## Insurance Amendment (if missing or inadequate)",
+      "reason": "ALL CAPS should be replaced with markdown heading."
+    },
+    {
+      "id": 11,
+      "rule": "S-1",
+      "severity": "DEGRADES",
+      "location": "Summary Instructions (line 205)",
+      "original": "Tell the review in ALL CAPS.",
+      "replacement": "Present this information using **bold** markdown formatting for emphasis.",
+      "reason": "Instructing ALL CAPS output produces inconsistent rendering in the markdown summary. Use bold markdown instead."
+    }
+  ]
+}

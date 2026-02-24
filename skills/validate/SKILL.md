@@ -65,31 +65,57 @@ Rules for the JSON:
 
 ## Interactive Review Flow
 
-After saving the violations JSON, present each violation to the user one at a time:
+After saving the violations JSON, **group violations by rule ID** before presenting to the user.
+
+### For rules with a SINGLE violation — show individually:
 
 ```
-Violation 1/12 — IR-1 (BREAKS)
+Violation — IR-3 (BREAKS)
 Location: General Instruction (line 10)
 
-  ORIGINAL: "present the results to the user along with a Risk Level (LOW/MEDIUM/HIGH). Then ask: Do you agree with this provision as written?"
-  REPLACE:  "In your analysis_and_findings, present your findings and include your risk assessment — state HIGH, MEDIUM, or LOW with a one-sentence rationale. Then ask the user whether they agree."
+  ORIGINAL: "allow a free text input describing how they would like the provision changed"
+  REPLACE:  "" (remove entirely)
+  Reason: Agent cannot control UI — input is always free text.
 
 Accept this change? (yes/no)
 ```
 
-- If the user says **yes**: Run the Python script bundled in `scripts/apply-fix.py` to apply this specific fix:
-  ```
-  python scripts/apply-fix.py "path/to/instructions.md" "violations.json" 1
-  ```
-  Then confirm: "Applied: IR-1 at General Instruction (line 10)"
+- **yes** → Run: `python scripts/apply-fix.py "path/to/instructions.md" "violations.json" <id>`
+- **no** → Skip.
 
-- If the user says **no**: Print "Skipped." and move to the next violation.
+### For rules with MULTIPLE violations — show as a group:
 
-- After all violations are reviewed, print a summary:
-  ```
-  Done. [N] accepted, [M] rejected.
+```
+IR-1 — No custom JSON fields (BREAKS) — 3 violations:
+
+  1. Location: General Instruction (line 10)
+     ORIGINAL: "present the results to the user along with a Risk Level (LOW/MEDIUM/HIGH)..."
+     REPLACE:  "In your analysis_and_findings, present your findings and include your risk assessment..."
+
+  2. Location: Section 1.1 (line 24)
+     ORIGINAL: "Risk Level: [LOW/MEDIUM/HIGH]. Do you agree..."
+     REPLACE:  "In your analysis_and_findings, present [topic findings] and assess risk..."
+
+  3. Location: Section 1.2 (line 34)
+     ORIGINAL: "Risk Level: [LOW/MEDIUM/HIGH]. Do you agree..."
+     REPLACE:  "In your analysis_and_findings, present [topic findings] and assess risk..."
+
+Accept ALL IR-1 fixes? (yes / no / pick)
+```
+
+- **yes** → Run the Python script for ALL violation IDs in this group:
+  `python scripts/apply-fix.py "path/to/instructions.md" "violations.json" <id1> <id2> <id3>`
+- **no** → Skip all violations in this group.
+- **pick** → Switch to individual mode for this group: present each violation one at a time with yes/no.
+
+### After all rules are reviewed:
+
+```
+Done.
+  Accepted: 9 (IR-1: 3, IR-2: 2, IR-3: 1, S-1: 3)
+  Rejected: 2 (IR-5: 2)
   Instructions updated at: path/to/instructions.md
-  ```
+```
 
 ## Architecture Flags
 
